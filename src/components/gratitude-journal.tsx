@@ -7,21 +7,14 @@ import * as z from 'zod';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
-import { generateGratitudeNote, GenerateGratitudeNoteInput } from '@/ai/flows/ai-generated-gratitude';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Sparkles } from 'lucide-react';
+import { handleGenerateNote } from '@/app/actions/ai-gratitude-actions';
 
 const formSchema = z.object({
   topic: z.string().min(3, 'Please enter a topic.').max(100),
 });
-
-async function handleGenerateNote(topic: string) {
-  'use server';
-  const input: GenerateGratitudeNoteInput = { topic };
-  const result = await generateGratitudeNote(input);
-  return result.note;
-}
 
 export function GratitudeJournal() {
   const [note, setNote] = useState<string | null>(null);
